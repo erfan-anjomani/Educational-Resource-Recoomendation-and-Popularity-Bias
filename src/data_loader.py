@@ -16,4 +16,4 @@ def load_movies():
         "Horror", "Musical", "Mystery", "Romance", "Sci-Fi", "Thriller", "War", "Western"
     ]
 
-    return pd.read_csv(DATA_DIR / u.item, sep="|", names=cols, encoding="latin-1")
+    return pd.read_csv(DATA_DIR / "u.item", sep="|", names=cols, encoding="latin-1")
