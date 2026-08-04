@@ -10,10 +10,21 @@ def load_ratings():
     return df
 
 def load_movies():
-    cols = [
+    genre_cols = [
         "Unknown", "Action", "Adventure", "Animation", "Children",
         "Comedy", "Crime", "Documentary", "Drama", "Fantasy", "FilmNoir",
         "Horror", "Musical", "Mystery", "Romance", "Sci-Fi", "Thriller", "War", "Western"
     ]
 
-    return pd.read_csv(DATA_DIR / "u.item", sep="|", names=cols, encoding="latin-1")
+    movies = pd.read_csv(DATA_DIR / "u.item", sep="|", encoding="latin-1", header=None)
+
+    movies.columns = [
+        "movie_id",
+        "title",
+        "release_date",
+        "video_release_date",
+        "IMSB_URL",
+        *genre_cols,
+    ]
+
+    return movies
